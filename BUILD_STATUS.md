@@ -1,0 +1,1 @@
+The initial Android project scaffold and GitHub Actions APK workflow are committed. The workflow should build a debug APK on the next push to main or via manual dispatch in GitHub Actions.
