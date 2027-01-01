@@ -47,7 +47,9 @@ fun GroupApp() {
             VehicleAd(8, "موتورسیکلت", "هوندا", "CB 200", "نمونه · ۲۰۲۳", "برای قیمت تماس بگیرید", "تهران"),
             VehicleAd(9, "موتورسیکلت", "یاماها", "MT-15", "نمونه · ۲۰۲۲", "برای قیمت تماس بگیرید", "اصفهان"),
             VehicleAd(10, "موتورسیکلت", "کاوازاکی", "Ninja", "نمونه · ۲۰۲۱", "برای قیمت تماس بگیرید", "تبریز"),
-            VehicleAd(11, "موتورسیکلت", "باجاج", "Pulsar", "نمونه · ۲۰۲۲", "برای قیمت تماس بگیرید", "شیراز")
+            VehicleAd(11, "موتورسیکلت", "باجاج", "Pulsar", "نمونه · ۲۰۲۲", "برای قیمت تماس بگیرید", "شیراز"),
+            VehicleAd(12, "لنج", "لنج باری", "ظرفیت متوسط", "نمونه · مشخصات ثبت‌نشده", "برای قیمت تماس بگیرید", "بوشهر"),
+            VehicleAd(13, "لنج", "لنج صیادی", "مناسب صید ساحلی", "نمونه · مشخصات ثبت‌نشده", "برای قیمت تماس بگیرید", "بندرعباس")
         )
     }
     val favorites = remember { mutableStateListOf<Int>() }
@@ -198,7 +200,7 @@ fun GroupApp() {
             title = { Text("ثبت آگهی آزمایشی") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(type, { type = it }, label = { Text("نوع وسیله: خودرو یا موتورسیکلت") }, singleLine = true)
+                    OutlinedTextField(type, { type = it }, label = { Text("نوع وسیله: خودرو، موتورسیکلت یا لنج") }, singleLine = true)
                     OutlinedTextField(brand, { brand = it }, label = { Text("برند") }, singleLine = true)
                     OutlinedTextField(model, { model = it }, label = { Text("مدل") }, singleLine = true)
                     OutlinedTextField(year, { year = it }, label = { Text("سال ساخت") }, singleLine = true)
