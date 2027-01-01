@@ -21,7 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-private data class CarAd(val id: Int, val model: String, val year: String, val price: String, val city: String)
+private data class VehicleAd(val id: Int, val type: String, val brand: String, val model: String, val year: String, val price: String, val city: String)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,12 +35,19 @@ class MainActivity : ComponentActivity() {
 fun GroupApp() {
     val navy = Color(0xFF14243A)
     val blue = Color(0xFF315C91)
-    val cars = remember {
+    val vehicles = remember {
         mutableStateListOf(
-            CarAd(1, "Land Cruiser", "نمونه · ۲۰۲۲", "برای قیمت تماس بگیرید", "تهران"),
-            CarAd(2, "Hilux", "نمونه · ۲۰۲۱", "برای قیمت تماس بگیرید", "تبریز"),
-            CarAd(3, "Corolla", "نمونه · ۲۰۲۳", "برای قیمت تماس بگیرید", "شیراز"),
-            CarAd(4, "RAV4", "نمونه · ۲۰۲۰", "برای قیمت تماس بگیرید", "اصفهان")
+            VehicleAd(1, "خودرو", "تویوتا", "Land Cruiser", "نمونه · ۲۰۲۲", "برای قیمت تماس بگیرید", "تهران"),
+            VehicleAd(2, "خودرو", "تویوتا", "Hilux", "نمونه · ۲۰۲۱", "برای قیمت تماس بگیرید", "تبریز"),
+            VehicleAd(3, "خودرو", "تویوتا", "Corolla", "نمونه · ۲۰۲۳", "برای قیمت تماس بگیرید", "شیراز"),
+            VehicleAd(4, "خودرو", "تویوتا", "RAV4", "نمونه · ۲۰۲۰", "برای قیمت تماس بگیرید", "اصفهان"),
+            VehicleAd(5, "خودرو", "هیوندای", "Tucson", "نمونه · ۲۰۲۲", "برای قیمت تماس بگیرید", "تهران"),
+            VehicleAd(6, "خودرو", "کیا", "Sportage", "نمونه · ۲۰۲۱", "برای قیمت تماس بگیرید", "مشهد"),
+            VehicleAd(7, "خودرو", "بنز", "C-Class", "نمونه · ۲۰۲۰", "برای قیمت تماس بگیرید", "کرج"),
+            VehicleAd(8, "موتورسیکلت", "هوندا", "CB 200", "نمونه · ۲۰۲۳", "برای قیمت تماس بگیرید", "تهران"),
+            VehicleAd(9, "موتورسیکلت", "یاماها", "MT-15", "نمونه · ۲۰۲۲", "برای قیمت تماس بگیرید", "اصفهان"),
+            VehicleAd(10, "موتورسیکلت", "کاوازاکی", "Ninja", "نمونه · ۲۰۲۱", "برای قیمت تماس بگیرید", "تبریز"),
+            VehicleAd(11, "موتورسیکلت", "باجاج", "Pulsar", "نمونه · ۲۰۲۲", "برای قیمت تماس بگیرید", "شیراز")
         )
     }
     val favorites = remember { mutableStateListOf<Int>() }
@@ -51,9 +58,11 @@ fun GroupApp() {
     var year by remember { mutableStateOf("") }
     var price by remember { mutableStateOf("") }
     var city by remember { mutableStateOf("") }
+    var brand by remember { mutableStateOf("تویوتا") }
+    var type by remember { mutableStateOf("خودرو") }
 
-    val shown = cars.filter {
-        (it.model.contains(search, true) || it.city.contains(search, true)) &&
+    val shown = vehicles.filter {
+        (it.model.contains(search, true) || it.brand.contains(search, true) || it.city.contains(search, true)) &&
         (selectedTab != "علاقه‌مندی‌ها" || favorites.contains(it.id))
     }
 
@@ -65,7 +74,7 @@ fun GroupApp() {
                     title = {
                         Column {
                             Text("GROUP", color = navy, fontWeight = FontWeight.ExtraBold)
-                            Text("بازار خرید و فروش تویوتا", style = MaterialTheme.typography.labelSmall, color = Color.Gray)
+                            Text("بازار خرید و فروش خودرو و موتورسیکلت", style = MaterialTheme.typography.labelSmall, color = Color.Gray)
                         }
                     },
                     actions = { Text("نسخه آزمایشی", modifier = Modifier.padding(end = 16.dp), color = blue, style = MaterialTheme.typography.labelMedium) }
@@ -106,9 +115,9 @@ fun GroupApp() {
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(Modifier.padding(20.dp)) {
-                            Text("تویوتای موردنظرت را پیدا کن", color = Color.White, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                            Text("وسیله نقلیه موردنظرت را پیدا کن", color = Color.White, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.height(6.dp))
-                            Text("آگهی‌های خرید و فروش خودروهای تویوتا", color = Color(0xFFD8E3F1))
+                            Text("خرید و فروش خودرو و موتورسیکلت از برندهای مختلف", color = Color(0xFFD8E3F1))
                             Spacer(Modifier.height(16.dp))
                             OutlinedTextField(
                                 value = search,
@@ -130,7 +139,7 @@ fun GroupApp() {
                 }
                 item {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                        Text(if (selectedTab == "همه") "آگهی‌های خودرو" else "علاقه‌مندی‌ها", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        Text(if (selectedTab == "همه") "آگهی‌های خودرو و موتورسیکلت" else "علاقه‌مندی‌ها", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                         Text("${shown.size} مورد", color = Color.Gray, style = MaterialTheme.typography.bodySmall)
                     }
                 }
@@ -148,10 +157,11 @@ fun GroupApp() {
                                 Box(
                                     Modifier.size(76.dp).background(Color(0xFFEAF0F7), RoundedCornerShape(14.dp)),
                                     contentAlignment = Alignment.Center
-                                ) { Text("TOYOTA", color = blue, fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.labelMedium) }
+                                ) { Text(if (car.type == "خودرو") car.brand else "🏍 ${car.brand}", color = blue, fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.labelMedium) }
                                 Spacer(Modifier.width(12.dp))
                                 Column(Modifier.weight(1f)) {
                                     Text(car.model, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, color = navy)
+                                    Text("${car.type} · ${car.brand}", color = blue, style = MaterialTheme.typography.labelSmall)
                                     Text(car.year, color = Color.Gray, style = MaterialTheme.typography.bodySmall)
                                     Spacer(Modifier.height(5.dp))
                                     Text(car.price, color = blue, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodySmall)
@@ -188,7 +198,9 @@ fun GroupApp() {
             title = { Text("ثبت آگهی آزمایشی") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(model, { model = it }, label = { Text("مدل تویوتا") }, singleLine = true)
+                    OutlinedTextField(type, { type = it }, label = { Text("نوع وسیله: خودرو یا موتورسیکلت") }, singleLine = true)
+                    OutlinedTextField(brand, { brand = it }, label = { Text("برند") }, singleLine = true)
+                    OutlinedTextField(model, { model = it }, label = { Text("مدل") }, singleLine = true)
                     OutlinedTextField(year, { year = it }, label = { Text("سال ساخت") }, singleLine = true)
                     OutlinedTextField(price, { price = it }, label = { Text("قیمت") }, singleLine = true)
                     OutlinedTextField(city, { city = it }, label = { Text("شهر") }, singleLine = true)
@@ -197,8 +209,8 @@ fun GroupApp() {
             confirmButton = {
                 TextButton(onClick = {
                     if (model.isNotBlank()) {
-                        cars.add(0, CarAd((cars.maxOfOrNull { it.id } ?: 0) + 1, model.trim(), year.trim().ifBlank { "نامشخص" }, price.trim().ifBlank { "توافقی" }, city.trim().ifBlank { "نامشخص" }))
-                        model = ""; year = ""; price = ""; city = ""; showAdd = false
+                        vehicles.add(0, VehicleAd((vehicles.maxOfOrNull { it.id } ?: 0) + 1, type.trim(), brand.trim(), model.trim(), year.trim().ifBlank { "نامشخص" }, price.trim().ifBlank { "توافقی" }, city.trim().ifBlank { "نامشخص" }))
+                        model = ""; year = ""; price = ""; city = ""; brand = "تویوتا"; type = "خودرو"; showAdd = false
                         selectedTab = "همه"
                     }
                 }) { Text("ثبت") }
