@@ -76,7 +76,7 @@ fun GroupApp() {
                     onClick = { showAdd = true },
                     containerColor = blue,
                     contentColor = Color.White,
-                    text = { Text("ثبت آگهی") }
+                    content = { Text("ثبت آگهی") }
                 )
             },
             bottomBar = {
